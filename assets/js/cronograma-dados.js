@@ -16,6 +16,7 @@ window.CRONOGRAMA = {
     {
       id: "dia-1",
       numero: "01",
+      agenda: { inicio: "20270114T080000", fim: "20270114T190000" }, // botão "Adicionar à agenda" (horário de Brasília)
       nome: "Dia 1",
       data: "Quinta-feira, 14 de janeiro",
       aba: "Qui · 14 de janeiro",
@@ -67,6 +68,7 @@ window.CRONOGRAMA = {
     {
       id: "dia-2",
       numero: "02",
+      agenda: { inicio: "20270115T080000", fim: "20270115T190000" },
       nome: "Dia 2",
       data: "Sexta-feira, 15 de janeiro",
       aba: "Sex · 15 de janeiro",

@@ -253,6 +253,7 @@ p { margin: 0; }
 .row--definir .row__time, .row--definir .row__title { color: var(--text-muted); }
 .tag { justify-self: start; padding: 2px 8px; border: 1px dashed var(--border-strong); border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
 
+.day-nav__actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 .day-nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 48px; flex-wrap: wrap; }
 .day-nav__card { display: flex; align-items: center; gap: 20px; padding: 24px 28px; border-radius: var(--radius); transition: border-color .2s; }
 .day-nav__card:hover { border-color: var(--border-strong); }
@@ -333,6 +334,7 @@ p { margin: 0; }
   .period__aside { flex-wrap: wrap; }
   .row--intervalo { grid-template-columns: auto 1fr; gap: 12px; }
   .day-nav { flex-direction: column; align-items: stretch; }
+  .day-nav__actions { flex-direction: column; }
   .day-nav .btn { width: 100%; }
 
   .format__cards { grid-template-columns: 1fr 1fr; gap: 12px; }

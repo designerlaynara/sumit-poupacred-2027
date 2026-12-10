@@ -53,12 +53,25 @@
     return '<li class="row row--' + tipo + '"><time class="row__time">' + esc(l.hora) + '</time><div class="row__body">' + body + "</div></li>";
   }
 
+  // Link do Google Agenda para um dia (evento com horário, fuso de Brasília)
+  function agendaUrl(d) {
+    var e = encodeURIComponent;
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + e("Summit Poupacred 2027 — " + d.nome) +
+      "&dates=" + d.agenda.inicio + "/" + d.agenda.fim +
+      "&ctz=America/Sao_Paulo" +
+      "&details=" + e("Encontro estratégico de lideranças — " + d.nome + " (" + d.data + "). Programação da noite a definir.\nCronograma completo: " + location.origin + "/cronograma.html#" + d.id) +
+      "&location=" + e("Poupacred Casemiro Dias, Presidente Prudente - SP");
+  }
+
   function renderDay(d, i) {
     var prev = data.dias[i - 1], next = data.dias[i + 1];
     var nav = '<nav class="day-nav" aria-label="Navegação entre dias">';
     if (prev) nav += '<a class="card day-nav__card" href="#' + prev.id + '" data-day-link="' + prev.id + '">' + icon("arrow-left") +
       "<span><small>Dia anterior</small><strong>" + esc(prev.nome + " · " + prev.data.split(",")[0].replace("-feira", "") + ", " + prev.data.split(", ")[1]) + "</strong></span></a>";
-    nav += '<button class="btn" type="button" data-print>' + "Baixar cronograma em PDF" + icon("download") + "</button>";
+    nav += '<div class="day-nav__actions">';
+    if (d.agenda) nav += '<a class="btn btn--primary" href="' + esc(agendaUrl(d)) + '" target="_blank" rel="noopener">Adicionar ' + esc(d.nome) + " à agenda" + icon("calendar") + "</a>";
+    nav += '<button class="btn" type="button" data-print>' + "Baixar cronograma em PDF" + icon("download") + "</button></div>";
     if (next) nav += '<a class="card day-nav__card" href="#' + next.id + '" data-day-link="' + next.id + '"><span><small>Próximo dia</small><strong>' +
       esc(next.nome + " · " + next.data.split(",")[0].replace("-feira", "") + ", " + next.data.split(", ")[1]) + "</strong></span>" + icon("arrow-right") + "</a>";
     nav += "</nav>";
