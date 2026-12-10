@@ -1,0 +1,32 @@
+# Site estático — não há etapa de build.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/*.ics"
+  [headers.values]
+    Content-Type = "text/calendar; charset=utf-8"
+
+# URLs amigáveis: /cronograma e /informacoes
+[[redirects]]
+  from = "/cronograma"
+  to = "/cronograma.html"
+  status = 200
+
+[[redirects]]
+  from = "/informacoes"
+  to = "/informacoes.html"
+  status = 200

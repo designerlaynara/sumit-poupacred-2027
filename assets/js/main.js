@@ -1,0 +1,129 @@
+/* Summit Poupacred 2027 — menu mobile, abas e renderização do cronograma */
+(function () {
+  "use strict";
+
+  var ICONS = "assets/img/icons.svg";
+  function icon(name, cls) {
+    return '<svg class="icon' + (cls ? " " + cls : "") + '" aria-hidden="true"><use href="' + ICONS + "#" + name + '"></use></svg>';
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  /* ---------- Menu mobile ---------- */
+  var menu = document.getElementById("mobile-menu");
+  var openBtn = document.querySelector(".menu-toggle");
+  if (menu && openBtn) {
+    var closeBtn = menu.querySelector(".mobile-menu__close");
+    var setOpen = function (open) {
+      menu.classList.toggle("is-open", open);
+      menu.setAttribute("aria-hidden", String(!open));
+      openBtn.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+      (open ? closeBtn : openBtn).focus();
+    };
+    openBtn.addEventListener("click", function () { setOpen(true); });
+    closeBtn.addEventListener("click", function () { setOpen(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("is-open")) setOpen(false);
+    });
+  }
+
+  /* ---------- Cronograma ---------- */
+  var root = document.getElementById("cronograma");
+  var data = window.CRONOGRAMA;
+  if (!root || !data) return;
+
+  var updated = document.querySelector("[data-atualizado]");
+  if (updated) updated.textContent = "Atualizado em " + data.atualizadoEm + " · sujeito a alterações";
+
+  function renderRow(l) {
+    var tipo = l.tipo || "padrao";
+    var body;
+    if (tipo === "intervalo") {
+      body = '<p class="row__title">' + icon("coffee") + esc(l.pauta) + "</p>";
+    } else if (tipo === "definir") {
+      body = '<p class="row__title">' + esc(l.pauta || "Pauta a definir") + '</p><span class="tag">Em definição</span>';
+    } else {
+      body = '<p class="row__title">' + esc(l.pauta) + "</p>" +
+        (l.responsavel ? '<p class="row__owner"><span class="sr-only">Responsável: </span>' + esc(l.responsavel) + "</p>" : "");
+    }
+    return '<li class="row row--' + tipo + '"><time class="row__time">' + esc(l.hora) + '</time><div class="row__body">' + body + "</div></li>";
+  }
+
+  function renderDay(d, i) {
+    var prev = data.dias[i - 1], next = data.dias[i + 1];
+    var nav = '<nav class="day-nav" aria-label="Navegação entre dias">';
+    if (prev) nav += '<a class="card day-nav__card" href="#' + prev.id + '" data-day-link="' + prev.id + '">' + icon("arrow-left") +
+      "<span><small>Dia anterior</small><strong>" + esc(prev.nome + " · " + prev.data.split(",")[0].replace("-feira", "") + ", " + prev.data.split(", ")[1]) + "</strong></span></a>";
+    nav += '<button class="btn" type="button" data-print>' + "Baixar cronograma em PDF" + icon("download") + "</button>";
+    if (next) nav += '<a class="card day-nav__card" href="#' + next.id + '" data-day-link="' + next.id + '"><span><small>Próximo dia</small><strong>' +
+      esc(next.nome + " · " + next.data.split(",")[0].replace("-feira", "") + ", " + next.data.split(", ")[1]) + "</strong></span>" + icon("arrow-right") + "</a>";
+    nav += "</nav>";
+
+    var periods = d.periodos.map(function (p) {
+      return '<section class="period" aria-label="' + esc(d.nome + " — " + p.nome) + '">' +
+        '<header class="period__head"><div><p class="eyebrow">' + esc(p.nome) + '</p><h3 class="display-s">' + esc(p.titulo) + "</h3></div>" +
+        '<span class="range">' + icon("clock") + esc(p.faixa) + "</span></header>" +
+        '<div class="period__cols" aria-hidden="true"><span>Horário</span><span>Pauta / Responsável</span></div>' +
+        '<ol class="rows">' + p.linhas.map(renderRow).join("") + "</ol></section>";
+    }).join("");
+
+    return '<article class="day" id="' + d.id + '" role="tabpanel" aria-labelledby="tab-' + d.id + '" tabindex="-1">' +
+      '<div class="container"><header class="day__head"><span class="day__num" aria-hidden="true">' + esc(d.numero) + "</span>" +
+      '<div><h2 class="display-m">' + esc(d.nome) + "</h2><p>" + esc(d.data) + "</p></div></header>" +
+      '<div class="periods">' + periods + "</div>" + nav + "</div></article>";
+  }
+
+  root.innerHTML = data.dias.map(renderDay).join("");
+
+  var tabsEl = document.querySelector("[data-tabs]");
+  tabsEl.innerHTML = data.dias.map(function (d) {
+    return '<button class="tab" role="tab" type="button" id="tab-' + d.id + '" aria-controls="' + d.id + '" data-day="' + d.id + '">' +
+      "<b>" + esc(d.nome) + "</b><span>" + esc(d.aba) + "</span></button>";
+  }).join("");
+
+  function show(id, scroll) {
+    var found = data.dias.some(function (d) { return d.id === id; });
+    if (!found) id = data.dias[0].id;
+    data.dias.forEach(function (d) {
+      var on = d.id === id;
+      document.getElementById(d.id).hidden = !on;
+      var t = document.getElementById("tab-" + d.id);
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    var crumb = document.querySelector("[data-crumb-day]");
+    if (crumb) crumb.textContent = data.dias.filter(function (d) { return d.id === id; })[0].nome;
+    if (history.replaceState) history.replaceState(null, "", "#" + id);
+    if (scroll) document.querySelector(".page-head").scrollIntoView({ behavior: "smooth" });
+  }
+
+  tabsEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-day]");
+    if (b) show(b.getAttribute("data-day"));
+  });
+  tabsEl.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var tabs = Array.prototype.slice.call(tabsEl.querySelectorAll(".tab"));
+    var i = tabs.indexOf(document.activeElement);
+    var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    n.focus(); show(n.getAttribute("data-day"));
+  });
+  root.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-day-link]");
+    if (a) { e.preventDefault(); show(a.getAttribute("data-day-link"), true); }
+    if (e.target.closest("[data-print]")) window.print();
+  });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+
+  show(location.hash.slice(1));
+
+  // Link "Baixar cronograma" (cronograma.html?imprimir=1) abre a janela de impressão / salvar como PDF
+  if (/[?&]imprimir=1/.test(location.search)) {
+    var go = function () { setTimeout(function () { window.print(); }, 300); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  }
+})();

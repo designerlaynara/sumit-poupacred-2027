@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Poupacred//Summit 2027//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:summit-poupacred-2027-dia1@poupacred
+DTSTAMP:20261210T120000Z
+DTSTART:20270114T110000Z
+DTEND:20270114T220000Z
+SUMMARY:Summit Poupacred 2027 — Dia 1
+LOCATION:Poupacred Casemiro Dias\, Presidente Prudente/SP
+DESCRIPTION:Encontro estratégico de lideranças. O próximo patamar começa com quem lidera.
+END:VEVENT
+BEGIN:VEVENT
+UID:summit-poupacred-2027-dia2@poupacred
+DTSTAMP:20261210T120000Z
+DTSTART:20270115T110000Z
+DTEND:20270115T220000Z
+SUMMARY:Summit Poupacred 2027 — Dia 2
+LOCATION:Poupacred Casemiro Dias\, Presidente Prudente/SP
+DESCRIPTION:Encontro estratégico de lideranças. O próximo patamar começa com quem lidera.
+END:VEVENT
+END:VCALENDAR
