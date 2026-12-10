@@ -7,6 +7,8 @@
      "padrao"    → pauta comum
      "intervalo" → coffee break / almoço
      "definir"   → pauta a definir (não precisa de pauta nem responsável)
+
+   Período com  noite: true  ocupa a largura toda no site.
    ========================================================== */
 window.CRONOGRAMA = {
   atualizadoEm: "10 de dezembro de 2026",
@@ -50,6 +52,15 @@ window.CRONOGRAMA = {
             { hora: "17h45–18h45", tipo: "definir" },
             { hora: "18h45–19h00", pauta: "Encerramento do primeiro dia", responsavel: "Léo e William", tipo: "padrao" }
           ]
+        },
+        {
+          nome: "Noite",
+          titulo: "Programação a definir",
+          faixa: "A partir das 19h00",
+          noite: true,
+          linhas: [
+            { hora: "A partir das 19h00", pauta: "Programação da noite a definir", tipo: "definir" }
+          ]
         }
       ]
     },
@@ -91,6 +102,15 @@ window.CRONOGRAMA = {
             { hora: "15h00–15h30", tipo: "definir" },
             { hora: "15h30–16h30", pauta: "Dinâmica Mapa de Compromissos — Primeiros 90 Dias", responsavel: "Todos", tipo: "destaque" },
             { hora: "16h30–19h00", tipo: "definir" }
+          ]
+        },
+        {
+          nome: "Noite",
+          titulo: "Programação a definir",
+          faixa: "A partir das 19h00",
+          noite: true,
+          linhas: [
+            { hora: "A partir das 19h00", pauta: "Programação da noite a definir", tipo: "definir" }
           ]
         }
       ]

@@ -231,6 +231,10 @@ p { margin: 0; }
   padding: 16px 20px; border-bottom: 1px solid var(--border);
 }
 .row:last-child { border-bottom: 0; }
+.period--noite { grid-column: 1 / -1; }
+.period--noite { border-style: dashed; border-color: var(--border-strong); }
+.period--noite .period__head { padding-bottom: 24px; }
+.period__head > .period__aside { display: flex; align-items: center; gap: 10px; }
 .row__time { font-weight: 600; font-size: 15px; line-height: 1.3; font-variant-numeric: tabular-nums; }
 .row__body { display: grid; gap: 4px; }
 .row__title { font-weight: 500; font-size: 16px; line-height: 1.35; }
@@ -326,6 +330,7 @@ p { margin: 0; }
   .period__head { padding: 20px 20px 18px; flex-direction: column-reverse; align-items: flex-start; }
   .period__cols { display: none; }
   .row { grid-template-columns: 1fr; gap: 6px; padding: 14px 16px 14px 20px; }
+  .period__aside { flex-wrap: wrap; }
   .row--intervalo { grid-template-columns: auto 1fr; gap: 12px; }
   .day-nav { flex-direction: column; align-items: stretch; }
   .day-nav .btn { width: 100%; }
@@ -382,7 +387,7 @@ p { margin: 0; }
     text-align: left; padding: 1.6mm 2.6mm; background: #F2F2F3; border-bottom: .6pt solid #d9d9dc;
     font-size: 7pt; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #75767E;
   }
-  .sheet__table td { padding: 1.85mm 2.6mm; border-bottom: .5pt solid #e4e4e7; vertical-align: top; }
+  .sheet__table td { padding: 1.7mm 2.6mm; border-bottom: .5pt solid #e4e4e7; vertical-align: top; }
   .pr { break-inside: avoid; page-break-inside: avoid; }
   .pr__time { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .pr__title { font-weight: 500; }
@@ -395,6 +400,11 @@ p { margin: 0; }
   .pr--definir td { color: #9A9BA1; }
   .pr--definir .pr__title { font-weight: 400; }
 
+  .sheet__noite {
+    margin-bottom: 5mm; padding: 2.4mm 2.6mm; border: .6pt dashed #c4c4c8; border-radius: 1.2mm;
+    font-family: var(--font-display); font-size: 10.5pt; color: #111214; break-inside: avoid;
+  }
+  .sheet__noite .sheet__range { padding-top: .6mm; }
   .sheet__foot {
     display: flex; flex-wrap: wrap; align-items: center; gap: 2mm 6mm; padding-top: 3mm;
     border-top: .6pt solid #d9d9dc; font-size: 8pt; color: #55565c;

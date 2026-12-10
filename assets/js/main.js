@@ -64,6 +64,11 @@
     nav += "</nav>";
 
     var periods = d.periodos.map(function (p) {
+      if (p.noite) {
+        return '<section class="period period--noite" aria-label="' + esc(d.nome + " — " + p.nome) + '">' +
+          '<header class="period__head"><div><p class="eyebrow">' + esc(p.nome) + '</p><h3 class="display-s">' + esc(p.titulo) + "</h3></div>" +
+          '<div class="period__aside"><span class="range">' + icon("clock") + esc(p.faixa) + '</span><span class="tag">Em definição</span></div></header></section>';
+      }
       return '<section class="period" aria-label="' + esc(d.nome + " — " + p.nome) + '">' +
         '<header class="period__head"><div><p class="eyebrow">' + esc(p.nome) + '</p><h3 class="display-s">' + esc(p.titulo) + "</h3></div>" +
         '<span class="range">' + icon("clock") + esc(p.faixa) + "</span></header>" +
@@ -141,6 +146,10 @@
           '<span class="sheet__num">' + esc(d.numero) + "</span>" +
         "</header>" +
         d.periodos.map(function (p) {
+          if (p.noite) {
+            return '<div class="sheet__noite"><span class="sheet__period">' + esc(p.nome) + "</span> " + esc(p.titulo) +
+              '<span class="sheet__range">' + esc(p.faixa) + "</span></div>";
+          }
           return '<table class="sheet__table">' +
             '<caption><span class="sheet__period">' + esc(p.nome) + "</span> " + esc(p.titulo) + '<span class="sheet__range">' + esc(p.faixa) + "</span></caption>" +
             '<colgroup><col class="c-time"><col class="c-title"><col class="c-owner"></colgroup>' +
