@@ -121,6 +121,44 @@
 
   show(location.hash.slice(1));
 
+  /* ---------- Versão para PDF / impressão (uma página A4 por dia) ---------- */
+  var sheets = document.getElementById("print-sheets");
+  if (sheets) {
+    var printRow = function (l) {
+      var tipo = l.tipo || "padrao";
+      var pauta = tipo === "definir" ? (l.pauta || "Pauta a definir") : l.pauta;
+      return '<tr class="pr pr--' + tipo + '"><td class="pr__time">' + esc(l.hora) + '</td><td class="pr__title">' + esc(pauta) +
+        '</td><td class="pr__owner">' + esc(l.responsavel || "") + "</td></tr>";
+    };
+    sheets.innerHTML = data.dias.map(function (d) {
+      return '<section class="sheet">' +
+        '<header class="sheet__head">' +
+          '<img src="assets/img/logo-summit-2027-positivo.svg" alt="Summit Poupacred 2027" class="sheet__logo">' +
+          '<div class="sheet__title"><p class="sheet__eyebrow">Encontro estratégico de lideranças</p>' +
+          "<h2>Cronograma do encontro</h2>" +
+          '<p class="sheet__day"><b>' + esc(d.nome) + "</b> · " + esc(d.data) + " de 2027</p>" +
+          "<p>Poupacred Casemiro Dias · Presidente Prudente/SP</p></div>" +
+          '<span class="sheet__num">' + esc(d.numero) + "</span>" +
+        "</header>" +
+        d.periodos.map(function (p) {
+          return '<table class="sheet__table">' +
+            '<caption><span class="sheet__period">' + esc(p.nome) + "</span> " + esc(p.titulo) + '<span class="sheet__range">' + esc(p.faixa) + "</span></caption>" +
+            '<colgroup><col class="c-time"><col class="c-title"><col class="c-owner"></colgroup>' +
+            "<thead><tr><th>Horário</th><th>Pauta / Setor</th><th>Responsável</th></tr></thead>" +
+            "<tbody>" + p.linhas.map(printRow).join("") + "</tbody></table>";
+        }).join("") +
+        '<footer class="sheet__foot">' +
+          '<span><i class="sheet__swatch"></i>Apresentações</span>' +
+          "<span>Superintendências: 30 min por equipe</span>" +
+          "<span>Matriz: 20 min por apresentação</span>" +
+          '<span class="sheet__updated">Atualizado em ' + esc(data.atualizadoEm) + "</span>" +
+        "</footer></section>";
+    }).join("");
+  }
+  var originalTitle = document.title;
+  window.addEventListener("beforeprint", function () { document.title = "Cronograma - Summit Poupacred 2027"; });
+  window.addEventListener("afterprint", function () { document.title = originalTitle; });
+
   // Link "Baixar cronograma" (cronograma.html?imprimir=1) abre a janela de impressão / salvar como PDF
   if (/[?&]imprimir=1/.test(location.search)) {
     var go = function () { setTimeout(function () { window.print(); }, 300); };
